@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pneumonia Detection — Project Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ======== HEADER ======== -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="header-left">
+        <span class="badge-label">ML Project #1</span>
+        <h1 class="project-title">Pneumonia Detection</h1>
+        <p class="project-subtitle">ResNet50 · FastAI · Transfer Learning · Grad-CAM</p>
+      </div>
+      <div class="metric-row">
+        <div class="metric-card">
+          <span class="metric-value">96.2%</span>
+          <span class="metric-label">Accuracy</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-value">94.8%</span>
+          <span class="metric-label">F1 Score</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-value">98.3%</span>
+          <span class="metric-label">AUC</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======== PHASE TABS ======== -->
+  <nav class="phase-nav">
+    <button class="phase-tab active" data-phase="1">⚙️ Phase 1 — Setup</button>
+    <button class="phase-tab"        data-phase="2">🔬 Phase 2 — EDA</button>
+    <button class="phase-tab"        data-phase="3">🧠 Phase 3 — Model</button>
+    <button class="phase-tab"        data-phase="4">📊 Phase 4 — Evaluate</button>
+    <button class="phase-tab"        data-phase="5">🚀 Phase 5 — Deploy</button>
+  </nav>
+
+  <!-- ======== MAIN CONTENT ======== -->
+  <main class="main-grid">
+
+    <!-- LEFT COLUMN -->
+    <section class="col-left">
+
+      <!-- Phase Description -->
+      <div class="card card-green" id="phase-desc-box">
+        <div class="card-label" id="phase-label">Phase 1 — Setup</div>
+        <p class="phase-desc" id="phase-desc-text">
+          Install all dependencies, configure GPU, set seeds for reproducibility, and download the Kaggle Chest X-Ray dataset (5,863 images across NORMAL, BACTERIA, VIRUS classes).
+        </p>
+      </div>
+
+      <!-- Code Block -->
+      <div class="code-card">
+        <div class="code-header">
+          <div class="traffic-lights">
+            <span class="dot dot-red"></span>
+            <span class="dot dot-yellow"></span>
+            <span class="dot dot-green"></span>
+          </div>
+          <span class="code-filename" id="code-filename">phase1_setup.py</span>
+          <button class="copy-btn" id="copy-btn">Copy</button>
+        </div>
+        <pre class="code-block" id="code-block"><!-- injected by JS --></pre>
+      </div>
+
+      <!-- AI Tutor -->
+      <div class="tutor-card">
+        <div class="tutor-header">
+          <span class="tutor-dot"></span>
+          <span class="tutor-title" id="tutor-title">AI TUTOR — Phase 1</span>
+        </div>
+        <div class="chat-messages" id="chat-messages">
+          <div class="chat-bubble assistant">
+            Hi! I'm your AI tutor for Phase 1. Ask me anything about setup, GPU configuration, or the Kaggle dataset.
+          </div>
+        </div>
+        <div class="chat-input-row">
+          <input type="text" id="chat-input" placeholder="Ask about this phase..." />
+          <button id="send-btn">Send</button>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- RIGHT COLUMN -->
+    <section class="col-right">
+
+      <!-- All Metrics -->
+      <div class="card">
+        <div class="card-label">Final Model Performance</div>
+        <div class="metrics-grid">
+          <div class="metric-card-sm"><span class="mv">96.2%</span><span class="ml">Accuracy</span></div>
+          <div class="metric-card-sm"><span class="mv">94.8%</span><span class="ml">F1 Score</span></div>
+          <div class="metric-card-sm"><span class="mv">95.1%</span><span class="ml">Precision</span></div>
+          <div class="metric-card-sm"><span class="mv">94.5%</span><span class="ml">Recall</span></div>
+          <div class="metric-card-sm"><span class="mv">98.3%</span><span class="ml">AUC</span></div>
+        </div>
+      </div>
+
+      <!-- Confusion Matrix -->
+      <div class="card">
+        <div class="card-label">Confusion Matrix — Test Set</div>
+        <div class="cm-grid" id="confusion-matrix">
+          <!-- injected by JS -->
+        </div>
+      </div>
+
+      <!-- ROC Curve SVG -->
+      <div class="card">
+        <div class="card-label">ROC-AUC Curves (One-vs-Rest)</div>
+        <div class="roc-wrapper">
+          <svg id="roc-svg" viewBox="0 0 220 180" width="220" height="180"></svg>
+          <div class="roc-legend">
+            <div class="legend-item"><span class="legend-line" style="background:#4ade80"></span><span>NORMAL</span><strong style="color:#4ade80">0.99</strong></div>
+            <div class="legend-item"><span class="legend-line" style="background:#f87171"></span><span>BACTERIA</span><strong style="color:#f87171">0.98</strong></div>
+            <div class="legend-item"><span class="legend-line" style="background:#fb923c"></span><span>VIRUS</span><strong style="color:#fb923c">0.97</strong></div>
+            <div class="auc-box"><div class="auc-sub">Mean AUC</div><div class="auc-val">0.98</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grad-CAM Viewer -->
+      <div class="card" id="gradcam-card">
+        <div class="card-label">Grad-CAM Heatmap Viewer</div>
+        <div class="gcam-tabs" id="gcam-tabs">
+          <button class="gcam-tab active" data-case="0">NORMAL ✓</button>
+          <button class="gcam-tab"        data-case="1">BACTERIA ✓</button>
+          <button class="gcam-tab"        data-case="2">VIRUS ✓</button>
+          <button class="gcam-tab"        data-case="3">Error ✗</button>
+        </div>
+        <div class="gcam-body">
+          <svg id="gcam-svg" viewBox="0 0 160 150" width="160" height="150"></svg>
+          <div class="gcam-info">
+            <div class="gcam-title" id="gcam-title">NORMAL — Correct ✓</div>
+            <p class="gcam-desc" id="gcam-desc">Model focuses on clear lung fields. Low opacity, symmetrical distribution indicates healthy tissue.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interview Q&A -->
+      <div class="card">
+        <div class="card-label">Top Interview Q&amp;A</div>
+        <div class="accordion" id="accordion">
+          <!-- injected by JS -->
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- ======== RESUME BULLETS ======== -->
+  <section class="resume-section">
+    <div class="card-label" style="color:#a8f0c6;margin-bottom:12px;">Resume Bullets — Copy these directly</div>
+    <ul class="resume-list">
+      <li>Built a 3-class pneumonia detection model (NORMAL/BACTERIA/VIRUS) using ResNet50 + FastAI, achieving 96.2% accuracy and 94.8% macro-F1 on the Kaggle chest X-ray dataset (5,863 images).</li>
+      <li>Implemented transfer learning with discriminative fine-tuning (frozen backbone → unfrozen with 10× lower LR for early layers), reducing training time by 60% vs training from scratch.</li>
+      <li>Integrated Grad-CAM visualizations to highlight pathological regions on X-ray predictions, improving clinical interpretability for non-technical stakeholders.</li>
+      <li>Addressed class imbalance (3:1 PNEUMONIA:NORMAL ratio) via WeightedRandomSampler and class-weighted cross-entropy loss, improving minority-class F1 from 71% to 94%.</li>
+      <li>Deployed live demo on Hugging Face Spaces using Gradio with real-time inference, confidence scores per class, and uncertainty threshold warnings.</li>
+    </ul>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>

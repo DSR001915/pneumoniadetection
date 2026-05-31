@@ -1,0 +1,29 @@
+# ============================================================
+# requirements.txt — Pneumonia Detection Project
+# Install with: pip install -r requirements.txt
+# ============================================================
+
+# Core deep learning
+torch>=2.0.0
+torchvision>=0.15.0
+fastai>=2.7.0
+
+# Explainability
+pytorch-grad-cam>=1.4.0
+
+# Data & evaluation
+scikit-learn>=1.3.0
+numpy>=1.24.0
+pandas>=2.0.0
+
+# Visualization
+matplotlib>=3.7.0
+seaborn>=0.12.0
+Pillow>=10.0.0
+opencv-python-headless>=4.8.0
+
+# Deployment
+gradio>=4.0.0
+
+# Dataset download
+kaggle>=1.5.16
